@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: tallercore-backend
+
+  # Importa automáticamente las variables de tu archivo .env en la raíz de backend/
+  config:
+    import: optional:file:.env[.properties]
+
+  # Base de datos PostgreSQL (Docker)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # 'update' crea y actualiza las tablas automáticamente en desarrollo
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Caché Redis (Docker)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD}
+
+  # GraphQL (GraphiQL activado solo para pruebas en desarrollo)
+  graphql:
+    graphiql:
+      enabled: true
+      path: /graphiql
+
+  # Seguridad OAuth2 con Google
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - profile
+              - email
+
+server:
+  port: 8080
+  # Seguridad OWASP: protege la cookie de sesión contra robo por XSS y CSRF
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        # TODO Cambiar a true cuando despliegues con HTTPS en producción
+        secure: false
+
+app:
+  frontend:
+    url: http://localhost:3000
