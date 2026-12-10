@@ -1,0 +1,74 @@
+:root {
+    /* Fuentes */
+    --font-sans: var(--font-sans-google), system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-mono-google), ui-monospace, SFMono-Regular, monospace;
+
+    /* Superficies y Fondos (Light - usando tu Bright Snow como base) */
+    --bg-app: #f8f9fa;
+    --bg-surface: #ffffff;
+    --bg-subtle: #eef0f3;
+
+    /* Textos (usando tus grises oscuros para coherencia de marca) */
+    --text-primary: #2d2d34;
+    --text-secondary: #5a5a66;
+    --text-muted: #8c8c99;
+
+    /* Bordes */
+    --border-color: #dde0e5;
+    --border-focus: #fb8500;
+
+    /* Acentos de tu paleta */
+    --color-primary: #fb8500;
+    --color-primary-hover: #e07600;
+    --color-primary-text: #ffffff;
+    --color-secondary: #7b886f;
+
+    /* Estados de Taller / Piezas */
+    --status-pending-bg: #fef3c7;
+    --status-pending-text: #b45309;
+    --status-process-bg: #e0f2fe;
+    --status-process-text: #0369a1;
+    --status-done-bg: #dcfce7;
+    --status-done-text: #15803d;
+    --color-danger: #dc2626;
+
+    /* Radios y Sombras */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --shadow-sm: 0 1px 3px rgba(45, 45, 52, 0.08);
+}
+
+[data-theme="dark"] {
+    /* Superficies y Fondos (Dark - tus colores exactos) */
+    --bg-app: #2d2d34;
+    --bg-surface: #393941;
+    --bg-subtle: #45454f;
+
+    /* Textos */
+    --text-primary: #f8f9fa;
+    --text-secondary: #b8b8c2;
+    --text-muted: #858592;
+
+    /* Bordes */
+    --border-color: #4a4a55;
+    --border-focus: #fb8500;
+
+    /* Acentos de tu paleta */
+    --color-primary: #fb8500;
+    --color-primary-hover: #ff9824;
+    --color-primary-text: #1c1c21;
+    --color-secondary: #7b886f;
+
+    /* Estados de Taller / Piezas */
+    --status-pending-bg: rgba(251, 133, 0, 0.16);
+    --status-pending-text: #ffb04d;
+    --status-process-bg: rgba(56, 189, 248, 0.16);
+    --status-process-text: #7dd3fc;
+    --status-done-bg: rgba(123, 136, 111, 0.25);
+    --status-done-text: #b7c9a6;
+    --color-danger: #f87171;
+
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
