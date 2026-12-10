@@ -1,0 +1,33 @@
+.container {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 36px;
+    padding: 0 1.15rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover:not(.active) {
+        color: var(--text-primary);
+        background-color: var(--bg-subtle);
+    }
+}
+
+.active {
+    background-color: var(--text-primary);
+    color: var(--bg-app);
+    font-weight: 600;
+}

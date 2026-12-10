@@ -7,7 +7,7 @@ interface pageProps {
 export const page = ({ }: pageProps) => {
     return (
         <div className={styles.page}>
-            page
+            Stock
         </div>
     );
 };
