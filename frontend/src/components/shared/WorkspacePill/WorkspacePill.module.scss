@@ -34,3 +34,9 @@
     padding-right: 0.15rem;
     white-space: nowrap;
 }
+
+@media (max-width: 480px) {
+    .tallerName {
+        display: none;
+    }
+}

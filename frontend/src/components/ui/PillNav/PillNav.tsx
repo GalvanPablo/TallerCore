@@ -33,10 +33,12 @@ export function PillNav({ items }: PillNavProps) {
                         key={item.href}
                         href={item.href}
                         className={`${styles.pill} ${isActive ? styles.active : ""}`}
+                        aria-label={item.label}
                     >
-                        {isActive && <Icon size={16} strokeWidth={2.2} />}
-                        <span>{item.label}</span>
+                        <Icon size={17} strokeWidth={2.2} className={styles.icon} />
+                        <span className={styles.label}>{item.label}</span>
                     </Link>
+
                 );
             })}
         </nav>

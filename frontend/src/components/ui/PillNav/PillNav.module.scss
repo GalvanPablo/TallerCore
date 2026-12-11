@@ -26,8 +26,57 @@
     }
 }
 
+/* Desktop: ícono oculto en inactivas, visible solo en activa */
+.icon {
+    display: none;
+    flex-shrink: 0;
+}
+
 .active {
     background-color: var(--text-primary);
     color: var(--bg-app);
     font-weight: 600;
+
+    .icon {
+        display: block;
+    }
+}
+
+/* Móvil: dock flotante compacto (solo íconos en inactivas, ícono + texto en activa) */
+@media (max-width: 768px) {
+    .container {
+        position: fixed;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 40;
+        box-shadow: var(--shadow-sm);
+        max-width: calc(100vw - 2rem);
+    }
+
+    .pill {
+        padding: 0;
+        width: 38px;
+        height: 38px;
+        justify-content: center;
+    }
+
+    .icon {
+        display: block;
+    }
+
+    .label {
+        display: none;
+    }
+
+    .active {
+        width: auto;
+        padding: 0 0.95rem;
+        font-size: 0.85rem;
+
+        .label {
+            display: inline;
+            white-space: nowrap;
+        }
+    }
 }

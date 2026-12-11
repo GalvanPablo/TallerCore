@@ -6,7 +6,6 @@
     width: 100%;
 }
 
-
 .brandPill {
     display: inline-flex;
     align-items: center;
@@ -26,4 +25,10 @@
     height: 10px;
     border-radius: 50%;
     background-color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 1.25rem 1rem;
+    }
 }
