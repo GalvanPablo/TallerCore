@@ -1,0 +1,336 @@
+type UnidadComercial {
+    id: ID!
+    nombre: String!
+    simbolo: String!
+}
+
+type Subcategoria {
+    id: ID!
+    codigo: String!
+    nombre: String!
+}
+
+type Categoria {
+    id: ID!
+    codigo: String!
+    nombre: String!
+    orden: Int!
+    subcategorias: [Subcategoria!]!
+}
+
+interface Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+}
+
+# --- Rama 1: Maderas y Derivados ---
+type Tablero implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    largoMm: Int!
+    anchoMm: Int!
+    espesorMm: Float!
+    materialBase: String!
+    colorAcabado: String!
+    tieneVeta: Boolean!
+}
+
+type MaderaMaciza implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    largoMm: Int!
+    anchoMm: Int!
+    espesorMm: Int!
+    especie: String!
+    cepillada: Boolean!
+}
+
+type Tapacanto implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    anchoMm: Float!
+    espesorMm: Float!
+    material: String!
+    colorAcabado: String!
+    preencolado: Boolean!
+}
+
+# --- Rama 2: Metales y Perfiles ---
+type CanoEstructural implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    ladoAMm: Float!
+    ladoBMm: Float
+    espesorMm: Float!
+    largoBarraMm: Int!
+}
+
+type Planchuela implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    anchoMm: Float!
+    espesorMm: Float!
+    largoBarraMm: Int!
+}
+
+type PerfilAngulo implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    alaAMm: Float!
+    alaBMm: Float!
+    espesorMm: Float!
+    largoBarraMm: Int!
+}
+
+type PerfilT implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    alaMm: Float!
+    almaMm: Float!
+    espesorMm: Float!
+    largoBarraMm: Int!
+}
+
+type Chapa implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    largoMm: Float!
+    anchoMm: Float!
+    espesorMm: Float!
+    tipoMaterial: String!
+}
+
+type PerfilAluminio implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    codigoPerfil: String!
+    largoBarraMm: Int!
+    terminacion: String!
+}
+
+# --- Ramas 3, 4 y 5: Herrajes, Fijaciones y Químicos ---
+type Herraje implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    marca: String
+    modelo: String
+    terminacion: String
+}
+
+type Fijacion implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    diametroMm: Float
+    largoMm: Float
+    material: String
+}
+
+type QuimicoAcabado implements Insumo {
+    id: ID!
+    sku: String
+    nombre: String!
+    categoria: Categoria!
+    subcategoria: Subcategoria
+    unidadComercial: UnidadComercial!
+    contenidoNeto: Float
+    base: String
+    color: String
+}
+
+# --- Inputs ---
+input InsumoBaseInput {
+    unidadComercialId: ID!
+    categoriaId: ID!
+    subcategoriaId: ID
+    sku: String
+    nombre: String!
+}
+
+input TableroInput {
+    base: InsumoBaseInput!
+    largoMm: Int!
+    anchoMm: Int!
+    espesorMm: Float!
+    materialBase: String!
+    colorAcabado: String!
+    tieneVeta: Boolean!
+}
+
+input MaderaMacizaInput {
+    base: InsumoBaseInput!
+    largoMm: Int!
+    anchoMm: Int!
+    espesorMm: Int!
+    especie: String!
+    cepillada: Boolean!
+}
+
+input TapacantoInput {
+    base: InsumoBaseInput!
+    anchoMm: Float!
+    espesorMm: Float!
+    material: String!
+    colorAcabado: String!
+    preencolado: Boolean!
+}
+
+input CanoEstructuralInput {
+    base: InsumoBaseInput!
+    ladoAMm: Float!
+    ladoBMm: Float
+    espesorMm: Float!
+    largoBarraMm: Int!
+}
+
+input PlanchuelaInput {
+    base: InsumoBaseInput!
+    anchoMm: Float!
+    espesorMm: Float!
+    largoBarraMm: Int!
+}
+
+input PerfilAnguloInput {
+    base: InsumoBaseInput!
+    alaAMm: Float!
+    alaBMm: Float!
+    espesorMm: Float!
+    largoBarraMm: Int!
+}
+
+input PerfilTInput {
+    base: InsumoBaseInput!
+    alaMm: Float!
+    almaMm: Float!
+    espesorMm: Float!
+    largoBarraMm: Int!
+}
+
+input ChapaInput {
+    base: InsumoBaseInput!
+    largoMm: Float!
+    anchoMm: Float!
+    espesorMm: Float!
+    tipoMaterial: String!
+}
+
+input PerfilAluminioInput {
+    base: InsumoBaseInput!
+    codigoPerfil: String!
+    largoBarraMm: Int!
+    terminacion: String!
+}
+
+input HerrajeInput {
+    base: InsumoBaseInput!
+    marca: String
+    modelo: String
+    terminacion: String
+}
+
+input FijacionInput {
+    base: InsumoBaseInput!
+    diametroMm: Float
+    largoMm: Float
+    material: String
+}
+
+input QuimicoAcabadoInput {
+    base: InsumoBaseInput!
+    contenidoNeto: Float
+    baseQuimica: String
+    color: String
+}
+
+type Query {
+    unidadesComerciales: [UnidadComercial!]!
+    categorias: [Categoria!]!
+    insumos(categoriaId: ID, subcategoriaId: ID, q: String): [Insumo!]!
+}
+
+type Mutation {
+    crearTablero(input: TableroInput!): Tablero!
+    actualizarTablero(id: ID!, input: TableroInput!): Tablero!
+
+    crearMaderaMaciza(input: MaderaMacizaInput!): MaderaMaciza!
+    actualizarMaderaMaciza(id: ID!, input: MaderaMacizaInput!): MaderaMaciza!
+
+    crearTapacanto(input: TapacantoInput!): Tapacanto!
+    actualizarTapacanto(id: ID!, input: TapacantoInput!): Tapacanto!
+
+    crearCanoEstructural(input: CanoEstructuralInput!): CanoEstructural!
+    actualizarCanoEstructural(id: ID!, input: CanoEstructuralInput!): CanoEstructural!
+
+    crearPlanchuela(input: PlanchuelaInput!): Planchuela!
+    actualizarPlanchuela(id: ID!, input: PlanchuelaInput!): Planchuela!
+
+    crearPerfilAngulo(input: PerfilAnguloInput!): PerfilAngulo!
+    actualizarPerfilAngulo(id: ID!, input: PerfilAnguloInput!): PerfilAngulo!
+
+    crearPerfilT(input: PerfilTInput!): PerfilT!
+    actualizarPerfilT(id: ID!, input: PerfilTInput!): PerfilT!
+
+    crearChapa(input: ChapaInput!): Chapa!
+    actualizarChapa(id: ID!, input: ChapaInput!): Chapa!
+
+    crearPerfilAluminio(input: PerfilAluminioInput!): PerfilAluminio!
+    actualizarPerfilAluminio(id: ID!, input: PerfilAluminioInput!): PerfilAluminio!
+
+    crearHerraje(input: HerrajeInput!): Herraje!
+    actualizarHerraje(id: ID!, input: HerrajeInput!): Herraje!
+
+    crearFijacion(input: FijacionInput!): Fijacion!
+    actualizarFijacion(id: ID!, input: FijacionInput!): Fijacion!
+
+    crearQuimicoAcabado(input: QuimicoAcabadoInput!): QuimicoAcabado!
+    actualizarQuimicoAcabado(id: ID!, input: QuimicoAcabadoInput!): QuimicoAcabado!
+
+    eliminarInsumo(id: ID!): Boolean!
+}

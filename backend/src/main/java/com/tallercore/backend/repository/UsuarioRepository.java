@@ -10,4 +10,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, UUID> {
 
   @Query("SELECT u FROM Usuario u JOIN FETCH u.taller WHERE u.googleSub = :googleSub")
   Optional<Usuario> findByGoogleSubWithTaller(String googleSub);
+
+  Optional<Usuario> findByEmail(String email);
 }
